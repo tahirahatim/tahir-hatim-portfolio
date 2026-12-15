@@ -1,5 +1,5 @@
 -- Tahir Hatim portfolio CMS schema and security policies.
--- This reflects the live Supabase project configuration. Re-running is designed to be safe.
+-- Reference/recovery only. Do not rerun against the configured live project for routine site changes.
 
 create extension if not exists pgcrypto;
 

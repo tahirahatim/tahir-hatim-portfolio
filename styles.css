@@ -196,3 +196,22 @@
 .portfolio-site.has-motion main>section.is-visible .service-grid article:nth-child(4){animation-delay:.13s}.portfolio-site.has-motion main>section.is-visible .service-grid article:nth-child(5){animation-delay:.22s}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.portfolio-site.has-motion main>section.is-visible .process-card,.portfolio-site.has-motion main>section.is-visible .service-grid article,.portfolio-site.has-motion main>section.is-visible .highlight-grid article{animation:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-site .cursor-glow{display:none}}
+@media print{
+ @page{margin:16mm}
+ .resume-document,.resume-document body{background:#fff!important;color:#111!important;overflow:visible!important}
+ .resume-document .noise,.resume-document .topbar,.resume-document .footer{display:none!important}
+ .resume-document .wrap,.resume-document main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .resume-document .resume-hero{padding:0 0 8mm;border-color:#999!important}
+ .resume-document .resume-kicker{margin-bottom:10mm}
+ .resume-document .resume-section{grid-template-columns:.72fr 1.28fr;gap:12mm;padding:8mm 0;border-color:#bbb!important}
+ .resume-document .resume-section-label h2{font-size:20pt!important}
+ .resume-document .resume-section-content,.resume-document .resume-section-content p,.resume-document .resume-section-content li,.resume-document .resume-contact,.resume-document .resume-kicker{color:#333!important}
+ .resume-document h1,.resume-document h2,.resume-document h3,.resume-document .resume-hero h1 em,.resume-document .resume-section-label h2 em,.resume-document .resume-cta h2 em{color:#111!important}
+ .resume-document .resume-hero h1{font-size:42pt!important}
+ .resume-document .resume-section-content{max-width:none}
+ .resume-document .resume-cta{padding:10mm 0;border-color:#bbb!important}
+ .resume-document .resume-cta .contact-button{padding:0;background:none;color:#111;box-shadow:none}
+ .resume-document a{color:#111!important;text-decoration:none}
+ .resume-document .resume-projects article,.resume-document .education-list article,.resume-document .experience-heading{break-inside:avoid}
+}
