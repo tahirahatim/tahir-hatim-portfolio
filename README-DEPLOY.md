@@ -1,19 +1,18 @@
-# Publish Tahir Hatim Portfolio
+# Deployment — Tahir Hatim Portfolio
 
-This folder is prepared for GitHub upload and Render deployment.
+## Existing Render connection
+- Render service: `tahir-hatim-portfolio` (static site)
+- Repository: `tahirahatim/tahir-hatim-portfolio`
+- Branch: `main`
+- Root and publish directory: repository root (`.`)
+- Auto-deploy: enabled on commits to `main`
 
-## GitHub
-1. Create a new **private** repository named `tahir-hatim-portfolio` (or use a public repository if you prefer).
-2. Upload the contents of this folder to the repository root (not the enclosing folder).
-3. Commit the files to the `main` branch.
+The existing Render service was checked and already points to this repository. Keep its service, branch, build command and publish directory unchanged for this content update. `render.yaml` remains the Blueprint configuration in the repository.
 
-## Render
-1. In Render, choose **New → Blueprint** and connect the repository.
-2. Render detects `render.yaml`; review the plan.
-3. Apply the plan to publish the static site.
-4. Test `/` and `/admin.html`.
+## Proposed release sequence
+1. Review the local changes and confirm the education dates marked for verification.
+2. Push the reviewed changes to a review branch or merge the approved change to `main`.
+3. Render will automatically deploy the commit from `main`.
+4. Check `/`, `/resume.html` and `/admin.html`; confirm the public gallery still reads published projects and the administrator can still sign in.
 
-The Supabase project URL and publishable key are browser-safe publishable configuration. Never add a Supabase secret/service-role key to this repository.
-
-## Important
-The site has no portfolio projects yet. Add your real projects through the admin dashboard after deployment. Replace the placeholder contact email in the public site before launch if it is still present.
+No changes to the Render service or Supabase database are needed for this website update. Never commit a Supabase secret or service-role key. The publishable browser key in `supabase-config.js` is intended for client-side use.
