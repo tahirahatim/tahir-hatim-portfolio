@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tahir-hatim-portfolio
+    runtime: static
+    buildCommand: echo "Static portfolio ready"
+    staticPublishPath: .
+    autoDeploy: true
