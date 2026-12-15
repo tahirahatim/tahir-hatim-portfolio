@@ -1,4 +1,9 @@
 const SUPA=window.supabase?.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);let projects=[];const $=id=>document.getElementById(id);
+const menuButton=$('menuToggle'),primaryNav=$('primaryNav');
+function closeMenu(){primaryNav?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Open menu')}
+menuButton?.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));menuButton.setAttribute('aria-label',expanded?'Open menu':'Close menu');primaryNav?.classList.toggle('open',!expanded)});
+primaryNav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function msg(t){$('loginMessage').textContent=t}
 function publicImage(path){return path?SUPA.storage.from('portfolio-artwork').getPublicUrl(path).data.publicUrl:''}
